@@ -106,7 +106,7 @@ export const PROJECTS: readonly Project[] = [
       kind: 'server-list',
       alt: 'The server as Minecraft\'s server list shows it: mc.morganvanv.com, Factions, Anarchy, Minigames',
       // The second line of the server's MOTD, colours as the game shows them. The real one said "minigames soon" until
-      // they opened (Morgan, 2026-12-01); this is its shape without the "soon". [TODO: Morgan] the MOTD's line as it reads now.
+      // they opened (Morgan, 2026-12-01); this is its shape without the "soon". The real one rotates; Morgan is fine with this line for the site.
       motd: [
         { text: 'Factions · Anarchy · ', color: 'gray' },
         { text: 'Minigames', color: 'gold' },
