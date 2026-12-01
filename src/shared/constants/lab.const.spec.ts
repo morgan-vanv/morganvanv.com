@@ -74,7 +74,7 @@ describe('the lab\'s data', () => {
   });
 
   it('counts what runs, and on how many boxes', () => {
-    expect(runningSummary()).toBe('18 things, on three boxes');
+    expect(runningSummary()).toBe('19 things, on three boxes');
     const running = LAB_SERVICES.filter(s => s.state === 'running');
     expect(runningSummary(running.slice(0, 1))).toBe('1 thing, on one box');
     expect(runningSummary(running.filter(s => s.name === 'Tailscale'))).toBe('1 thing, on no boxes');

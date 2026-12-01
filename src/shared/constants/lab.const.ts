@@ -52,7 +52,7 @@ export const LAB_MACHINES: readonly LabMachine[] = [
       { term: 'extras', detail: 'an LSI SAS HBA in IT mode; a JetKVM on the console' },
       { term: 'power', detail: 'the rack UPS, shuts down in order' },
     ],
-    runs: ['six guests, one job each', 'nightly guest backups', 'the subnet route', 'Uptime Kuma', 'Pi-hole', 'the Minecraft network'],
+    runs: ['six guests, one job each', 'nightly guest backups', 'the subnet route', 'Uptime Kuma', 'Pi-hole', 'the Minecraft network', 'the photo vault'],
   },
   {
     id: 'switch', place: 'rack', label: 'FLEX MINI', sub: 'the office switch', height: 1, face: 'ports', led: 'green', model: 'switch',
@@ -96,7 +96,7 @@ export const LAB_MACHINES: readonly LabMachine[] = [
       { term: 'backups', detail: 'snapshots, a nightly USB drive, and off-site' },
       { term: 'power', detail: 'the closet UPS' },
     ],
-    runs: ['Jellyfin', 'the backup hub'],
+    runs: ['Jellyfin', 'the backup hub', 'the photo vault\'s originals'],
   },
   {
     id: 'ups2', place: 'closet', label: 'UPS', sub: 'APC 600', height: 1, led: 'amber', model: 'ups',
@@ -179,12 +179,14 @@ export const LAB_SERVICES: readonly LabService[] = [
     icon: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01' },
   { name: 'Jellyfin', what: 'movies and shows for friends and family', state: 'running', where: 'the NAS', box: 'nas',
     icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM10 8.5l5 3.5l-5 3.5z' },
-  { name: 'Minecraft', what: 'Factions, Anarchy and a hub; Java and Bedrock', state: 'running', where: 'BIG HOSS', box: 'hoss',
+  { name: 'Minecraft', what: 'Factions, Anarchy and a minigames lobby; Java and Bedrock', state: 'running', where: 'BIG HOSS', box: 'hoss',
     icon: 'M12 2l9 5v10l-9 5l-9-5V7zM12 12l9-5M12 12L3 7M12 12v10' },
   { name: 'Foundry VTT', what: 'my Vampire: The Masquerade table', state: 'running', where: 'BIG HOSS', box: 'hoss',
     icon: 'M12 2l9 5v10l-9 5l-9-5V7zM12 22V12M21 7l-9 5L3 7' },
   { name: 'Authentik', what: 'the front desk: one login for friends and family', state: 'running', where: 'BIG HOSS', box: 'hoss',
     icon: 'M14 10a4 4 0 1 0-4 4M10 14l-7 7M6 18l2 2M14 10h7v4' },
+  { name: 'Immich', what: 'the family photo vault, behind the front desk', state: 'running', where: 'BIG HOSS', box: 'hoss',
+    icon: 'M4 5h16v14H4zM4 16l4-4l4 4l3-3l5 5M15 9h.01' },
   { name: 'VideoJoker', what: 'the Discord bot, always on; it talks to the server too', state: 'running', where: 'BIG HOSS', box: 'hoss',
     icon: 'M4 5h16v11H9l-5 4z' },
   { name: 'Pi-hole', what: 'DNS and ad blocking for my devices', state: 'running', where: 'BIG HOSS', box: 'hoss',
@@ -225,7 +227,7 @@ export const LAB_AROUND_THE_HOUSE: readonly string[] = [
 
 const COUNT_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 
-/** "14 things, on three boxes": the running rows, and the machines they run on (Tailscale, everywhere, adds none). */
+/** "19 things, on three boxes": the running rows, and the machines they run on (Tailscale, everywhere, adds none). */
 export function runningSummary(services: readonly LabService[] = LAB_SERVICES): string {
   const running = services.filter(s => s.state === 'running');
   const boxes = new Set(running.map(s => s.box).filter(box => box !== null)).size;
