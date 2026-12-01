@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { StatsFmTopAlbum } from '../../../shared/services/stats-fm.service';
 
 /**
- * The Music tile's art: this month's top album (stats.fm) in its sleeve, the record sliding out of it,
+ * The Music tile's art: the top album of the last 6 months (stats.fm) in its sleeve, the record sliding out of it,
  * further when the tile is highlighted. A blank sleeve until the album arrives, or if it doesn't.
  */
 @Component({
@@ -25,6 +25,6 @@ export class MusicSleeveComponent {
     const top = this.album();
     if (!top) return '';
     const artist = top.album.artists[0]?.name;
-    return `My top album this month: ${top.album.name}${artist ? `, ${artist}` : ''}`;
+    return `My top album of the last 6 months: ${top.album.name}${artist ? `, ${artist}` : ''}`;
   });
 }

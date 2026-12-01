@@ -87,6 +87,16 @@ export function periodQuery(period: StatsFmPeriod): string {
   return period.before === undefined ? `after=${period.after}` : `after=${period.after}&before=${period.before}`;
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The last 365 days as a window, which the API has no named range for. It starts on a UTC midnight, so the URL
+ * (the cache's key) stays the same all day.
+ */
+export function lastYear(now: Date = new Date()): StatsFmWindow {
+  return { after: Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - 365 * DAY_MS };
+}
+
 const BASE_URL = 'https://api.stats.fm/api/v1';
 
 @Injectable({ providedIn: 'root' })
