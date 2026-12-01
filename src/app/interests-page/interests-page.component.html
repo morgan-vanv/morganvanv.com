@@ -14,8 +14,8 @@
       <app-vertical-nav-item
         title="🎵 Music"
         subtitle="stats.fm · discogs"
-        [status]="topAlbum() ? '#1 this month' : null"
-        [inside]="['top songs this week', 'top albums this month', 'top artists, all time']"
+        [status]="topAlbum() ? '#1 · 6 months' : null"
+        [inside]="['top songs, last 4 weeks', 'top albums, last 6 months', 'top artists, last year']"
         openLabel="put it on">
         <app-music-sleeve art [album]="topAlbum()" />
         <span description>
@@ -41,7 +41,7 @@
         <div class="stats-columns">
 
           <div class="stats-column" id="music-list-songs" [class.is-active]="activeList() === 'songs'">
-            <h3>Top Songs <span class="range-label">this week</span></h3>
+            <h3>Top Songs <span class="range-label">last 4 weeks</span></h3>
             @if (topTracks$ | async; as tracks) {
               <ol class="stats-list">
                 @for (item of tracks; track item.track.id; let i = $index) {
@@ -65,7 +65,7 @@
           </div>
 
           <div class="stats-column" id="music-list-albums" [class.is-active]="activeList() === 'albums'">
-            <h3>Top Albums <span class="range-label">this month</span></h3>
+            <h3>Top Albums <span class="range-label">last 6 months</span></h3>
             @if (topAlbums$ | async; as albums) {
               <ol class="stats-list">
                 @for (item of albums; track item.album.id; let i = $index) {
@@ -85,7 +85,7 @@
           </div>
 
           <div class="stats-column" id="music-list-artists" [class.is-active]="activeList() === 'artists'">
-            <h3>Top Artists <span class="range-label">all time</span></h3>
+            <h3>Top Artists <span class="range-label">last year</span></h3>
             @if (topArtists$ | async; as artists) {
               <ol class="stats-list">
                 @for (item of artists; track item.artist.id; let i = $index) {

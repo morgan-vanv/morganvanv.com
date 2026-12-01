@@ -98,17 +98,18 @@ export const PROJECTS: readonly Project[] = [
     status: 'open to anyone',
     // Draft (2026-11-20), from the infra repo: Morgan's to keep or change.
     description: 'A Minecraft network for my friends and anyone who wanders in. The old Factions world came along with '
-      + 'everyone\'s progress, Anarchy sits beside it, and minigames are on the way. Java or Bedrock, newer or older '
+      + 'everyone\'s progress, Anarchy sits beside it, and the minigames are open. Java or Bedrock, newer or older '
       + 'versions, all in the same worlds.',
     // The server's own MOTD (VelocityNavigator's third message).
     quote: 'Java and Bedrock welcome',
     art: {
       kind: 'server-list',
-      alt: 'The server as Minecraft\'s server list shows it: mc.morganvanv.com, Factions, Anarchy, minigames soon',
-      // The second line of the server's real MOTD (its first message), colours as the game shows them.
+      alt: 'The server as Minecraft\'s server list shows it: mc.morganvanv.com, Factions, Anarchy, Minigames',
+      // The second line of the server's MOTD, colours as the game shows them. The real one said "minigames soon" until
+      // they opened (Morgan, 2026-12-01); this is its shape without the "soon". The real one rotates; Morgan is fine with this line for the site.
       motd: [
         { text: 'Factions · Anarchy · ', color: 'gray' },
-        { text: 'minigames soon', color: 'gold' },
+        { text: 'Minigames', color: 'gold' },
       ],
     },
     // The network's repo is private: no source link, no "updated". The address is public, so it can be copied.

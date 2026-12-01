@@ -154,7 +154,7 @@ describe('LabPageComponent', () => {
 
   it('lists everything running, counted, and what is still under construction', async () => {
     await render();
-    expect(text('#lab-running')).toBe('Everything I\'m running 18 things, on three boxes');
+    expect(text('#lab-running')).toBe('Everything I\'m running 19 things, on three boxes');
     const rows = [...el().querySelectorAll('.runs li')];
     expect(rows.length).toBe(LAB_SERVICES.length);
     expect(rows.filter(r => !r.classList.contains('later')).map(r => r.querySelector('.where')?.textContent)).toContain('everywhere');

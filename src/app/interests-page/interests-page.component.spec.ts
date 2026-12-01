@@ -38,7 +38,7 @@ describe('InterestsPageComponent', () => {
     expect(component.formatPlaytime(45 * 60_000)).toBe('45 min');
   });
 
-  it("puts this month's most-played album on the Music tile's sleeve", async () => {
+  it("puts the last 6 months' most-played album on the Music tile's sleeve", async () => {
     const album = (name: string, streams: number) => ({
       position: 0, streams, playedMs: 0, album: { id: streams, name, image: `https://img.test/${name}.jpg`, artists: [{ name: 'Band' }] },
     });
@@ -49,9 +49,9 @@ describe('InterestsPageComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
     const sleeve = el.querySelector<HTMLImageElement>('app-music-sleeve img')!;
     expect(sleeve.src).toBe('https://img.test/First.jpg');
-    expect(sleeve.alt).toBe('My top album this month: First, Band');
+    expect(sleeve.alt).toBe('My top album of the last 6 months: First, Band');
     const musicTile = [...el.querySelectorAll('app-vertical-nav-item')].find(t => t.textContent?.includes('Music'))!;
-    expect(musicTile.querySelector('.status')?.textContent?.trim()).toBe('#1 this month');
+    expect(musicTile.querySelector('.status')?.textContent?.trim()).toBe('#1 · 6 months');
   });
 
   it('keeps a blank sleeve and no status pill when stats.fm has no albums', async () => {

@@ -67,7 +67,35 @@ export interface StatsFmCurrentStream {
   track: StatsFmTrack;
 }
 
-export type StatsFmRange = 'weeks' | 'months' | 'lifetime';
+/**
+ * The API's named ranges: today, the last 7 days (`days`), 4 weeks (`weeks`), 6 months (`months`) and everything
+ * (`lifetime`). Anything else is "invalid range" (400); for any other window, pass `after` (and `before`).
+ */
+export type StatsFmRange = 'today' | 'days' | 'weeks' | 'months' | 'lifetime';
+
+/** A custom window in Unix milliseconds, in place of a named range: everything from `after`, up to `before` if given. */
+export interface StatsFmWindow {
+  after: number;
+  before?: number;
+}
+
+export type StatsFmPeriod = StatsFmRange | StatsFmWindow;
+
+/** The query string for a period: `range=weeks`, or `after=…` (`&before=…`). */
+export function periodQuery(period: StatsFmPeriod): string {
+  if (typeof period === 'string') return `range=${period}`;
+  return period.before === undefined ? `after=${period.after}` : `after=${period.after}&before=${period.before}`;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The last 365 days as a window, which the API has no named range for. It starts on a UTC midnight, so the URL
+ * (the cache's key) stays the same all day.
+ */
+export function lastYear(now: Date = new Date()): StatsFmWindow {
+  return { after: Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - 365 * DAY_MS };
+}
 
 const BASE_URL = 'https://api.stats.fm/api/v1';
 
@@ -75,21 +103,21 @@ const BASE_URL = 'https://api.stats.fm/api/v1';
 export class StatsFmService {
   private http = inject(ApiCacheService);
 
-  getTopAlbums(username: string, range: StatsFmRange = 'months'): Observable<StatsFmTopAlbum[]> {
+  getTopAlbums(username: string, period: StatsFmPeriod = 'months'): Observable<StatsFmTopAlbum[]> {
     return this.http
-      .get<{ items: StatsFmTopAlbum[] }>(`${BASE_URL}/users/${encodeURIComponent(username)}/top/albums?range=${range}`)
+      .get<{ items: StatsFmTopAlbum[] }>(`${BASE_URL}/users/${encodeURIComponent(username)}/top/albums?${periodQuery(period)}`)
       .pipe(map(r => r.items));
   }
 
-  getTopArtists(username: string, range: StatsFmRange = 'weeks'): Observable<StatsFmTopArtist[]> {
+  getTopArtists(username: string, period: StatsFmPeriod = 'weeks'): Observable<StatsFmTopArtist[]> {
     return this.http
-      .get<{ items: StatsFmTopArtist[] }>(`${BASE_URL}/users/${encodeURIComponent(username)}/top/artists?range=${range}`)
+      .get<{ items: StatsFmTopArtist[] }>(`${BASE_URL}/users/${encodeURIComponent(username)}/top/artists?${periodQuery(period)}`)
       .pipe(map(r => r.items));
   }
 
-  getTopTracks(username: string, range: StatsFmRange = 'weeks'): Observable<StatsFmTopTrack[]> {
+  getTopTracks(username: string, period: StatsFmPeriod = 'weeks'): Observable<StatsFmTopTrack[]> {
     return this.http
-      .get<{ items: StatsFmTopTrack[] }>(`${BASE_URL}/users/${encodeURIComponent(username)}/top/tracks?range=${range}`)
+      .get<{ items: StatsFmTopTrack[] }>(`${BASE_URL}/users/${encodeURIComponent(username)}/top/tracks?${periodQuery(period)}`)
       .pipe(map(r => r.items));
   }
 

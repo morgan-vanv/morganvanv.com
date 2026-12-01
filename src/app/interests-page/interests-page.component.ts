@@ -4,7 +4,7 @@ import { AsyncPipe } from '@angular/common';
 import { BasePageComponent } from '../../shared/base-page/base-page.component';
 import { VerticalNavContainerComponent } from '../../shared/vertical-nav/vertical-nav-container.component';
 import { VerticalNavItemComponent } from '../../shared/vertical-nav/vertical-nav-item.component';
-import { StatsFmService, StatsFmTopArtist, StatsFmTopAlbum, StatsFmTopTrack } from '../../shared/services/stats-fm.service';
+import { StatsFmService, StatsFmTopArtist, StatsFmTopAlbum, StatsFmTopTrack, lastYear } from '../../shared/services/stats-fm.service';
 import { OsrsStatsComponent } from './osrs-stats/osrs-stats';
 import { LastListenedComponent } from '../../shared/last-listened/last-listened.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
@@ -53,6 +53,8 @@ export class InterestsPageComponent {
 
   private statsFm = inject(StatsFmService);
 
+  // stats.fm's ranges: `weeks` is the last 4 weeks, `months` the last 6 months; a year has no name, so it's a window.
+  // The API ranks by listening time; the lists show play counts, so each is put in that order.
   topTracks$: Observable<StatsFmTopTrack[]> = this.statsFm.getTopTracks(STATSFM_USERNAME, 'weeks').pipe(
     map(items => [...items].sort((a, b) => b.streams - a.streams).slice(0, STATS_DISPLAY_LIMIT)),
     catchError(() => of([]))
@@ -61,13 +63,13 @@ export class InterestsPageComponent {
     map(items => [...items].sort((a, b) => b.streams - a.streams).slice(0, STATS_DISPLAY_LIMIT)),
     catchError(() => of([]))
   );
-  topArtists$: Observable<StatsFmTopArtist[]> = this.statsFm.getTopArtists(STATSFM_USERNAME, 'lifetime').pipe(
-    map(items => items.slice(0, STATS_DISPLAY_LIMIT)),
+  topArtists$: Observable<StatsFmTopArtist[]> = this.statsFm.getTopArtists(STATSFM_USERNAME, lastYear()).pipe(
+    map(items => [...items].sort((a, b) => b.streams - a.streams).slice(0, STATS_DISPLAY_LIMIT)),
     catchError(() => of([]))
   );
 
   // The tiles. Same calls as the open sections (cached), so opening one costs nothing extra.
-  /** The Music tile's sleeve: this month's top album. */
+  /** The Music tile's sleeve: the top album of the last 6 months. */
   readonly topAlbum = toSignal(this.topAlbums$.pipe(map(albums => albums[0] ?? null)), { initialValue: null });
   private readonly osrsPlayer = toSignal(
     inject(WiseOldManService).getPlayer(WOM_USERNAME).pipe(catchError(() => of(null))),
