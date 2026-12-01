@@ -87,11 +87,6 @@ export function periodQuery(period: StatsFmPeriod): string {
   return period.before === undefined ? `after=${period.after}` : `after=${period.after}&before=${period.before}`;
 }
 
-/** The calendar year so far (UTC), as a window: what "this year" means on the site. */
-export function thisYear(now: Date = new Date()): StatsFmWindow {
-  return { after: Date.UTC(now.getUTCFullYear(), 0, 1) };
-}
-
 const BASE_URL = 'https://api.stats.fm/api/v1';
 
 @Injectable({ providedIn: 'root' })

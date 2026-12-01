@@ -4,7 +4,7 @@ import { AsyncPipe } from '@angular/common';
 import { BasePageComponent } from '../../shared/base-page/base-page.component';
 import { VerticalNavContainerComponent } from '../../shared/vertical-nav/vertical-nav-container.component';
 import { VerticalNavItemComponent } from '../../shared/vertical-nav/vertical-nav-item.component';
-import { StatsFmService, StatsFmTopArtist, StatsFmTopAlbum, StatsFmTopTrack, thisYear } from '../../shared/services/stats-fm.service';
+import { StatsFmService, StatsFmTopArtist, StatsFmTopAlbum, StatsFmTopTrack } from '../../shared/services/stats-fm.service';
 import { OsrsStatsComponent } from './osrs-stats/osrs-stats';
 import { LastListenedComponent } from '../../shared/last-listened/last-listened.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
@@ -61,7 +61,7 @@ export class InterestsPageComponent {
     map(items => [...items].sort((a, b) => b.streams - a.streams).slice(0, STATS_DISPLAY_LIMIT)),
     catchError(() => of([]))
   );
-  topArtists$: Observable<StatsFmTopArtist[]> = this.statsFm.getTopArtists(STATSFM_USERNAME, thisYear()).pipe(
+  topArtists$: Observable<StatsFmTopArtist[]> = this.statsFm.getTopArtists(STATSFM_USERNAME, 'months').pipe(
     map(items => items.slice(0, STATS_DISPLAY_LIMIT)),
     catchError(() => of([]))
   );

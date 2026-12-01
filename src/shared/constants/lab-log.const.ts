@@ -31,7 +31,6 @@ export const LAB_LOG: readonly string[] = [
   'the worlds nap when nobody\'s on, and wake when someone joins.',
   'minigames opened, and the lobby moved in with them.',
   'the router\'s DNS kept nodding off. the lab asks Cloudflare itself now.',
-  'BIG HOSS took its updates and a reboot. every guest came back on its own.',
   'a photo vault went up for the family. originals on the NAS, backed up three ways.',
 ];
 

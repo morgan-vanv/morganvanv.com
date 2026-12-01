@@ -1,7 +1,7 @@
 /**
  * The Minecraft network, as the site tells it: its modes and the two ways in. The address is
  * `SITE_CONFIG.minecraftAddress` and the live count comes from the status Worker (`LabStatusService.minecraftOnline`,
- * a number, never a name). Facts from the infra repo as of 2026-11-20; every line of copy is a draft for Morgan.
+ * a number, never a name). Facts from the infra repo as of 2026-11-20 (minigames open since, Morgan, 2026-12-01); every line of copy is a draft for Morgan.
  */
 
 export type MinecraftModeState = 'open' | 'soon' | 'later';
@@ -12,11 +12,11 @@ export interface MinecraftMode {
   state: MinecraftModeState;
 }
 
-/** In the order the server's own MOTD names them ("Factions · Anarchy · minigames soon"), then what's after. */
+/** In the order the server's own MOTD names them ("Factions · Anarchy · Minigames"), then what's after. */
 export const MINECRAFT_MODES: readonly MinecraftMode[] = [
   { name: 'Factions', line: 'kingdoms, claims and dungeons; the old world, progress and all', state: 'open' },
   { name: 'Anarchy', line: 'hard survival, no protection', state: 'open' },
-  { name: 'Minigames', line: 'parkour, Skyblock, OneBlock, boat racing, an arena', state: 'soon' },
+  { name: 'Minigames', line: 'parkour, Skyblock, OneBlock, boat racing, an arena', state: 'open' },
   { name: 'Creative', line: 'a plot of your own to build on', state: 'later' },
 ];
 

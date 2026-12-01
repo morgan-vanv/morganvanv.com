@@ -15,7 +15,7 @@
         title="🎵 Music"
         subtitle="stats.fm · discogs"
         [status]="topAlbum() ? '#1 this month' : null"
-        [inside]="['top songs this week', 'top albums this month', 'top artists this year']"
+        [inside]="['top songs this week', 'top albums this month', 'top artists, last 6 months']"
         openLabel="put it on">
         <app-music-sleeve art [album]="topAlbum()" />
         <span description>
@@ -85,7 +85,7 @@
           </div>
 
           <div class="stats-column" id="music-list-artists" [class.is-active]="activeList() === 'artists'">
-            <h3>Top Artists <span class="range-label">this year</span></h3>
+            <h3>Top Artists <span class="range-label">last 6 months</span></h3>
             @if (topArtists$ | async; as artists) {
               <ol class="stats-list">
                 @for (item of artists; track item.artist.id; let i = $index) {
