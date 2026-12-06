@@ -26,6 +26,27 @@
   opacity: 0.72;
 }
 
+// The My Photos tile's live line, in the shape of the others' (last listened, last watched).
+.tile-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  line-height: 1.3;
+
+  .label {
+    @include shared.label;
+  }
+
+  .title {
+    max-width: 100%;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 // ── Music ──────────────────────────────────────────────────────────────────
 
 // Wide screens show all three lists, so the tabs only appear on small screens.

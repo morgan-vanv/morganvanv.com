@@ -1,0 +1,107 @@
+<!-- Toggle buttons, not ARIA tabs: arrow keys stay the site's page navigation. -->
+<div class="collections" role="group" aria-label="Which collection to show">
+  @for (item of collections(); track item.id) {
+    <button type="button" class="collection" [attr.aria-pressed]="item.id === collection().id" (click)="showCollection(item.id)">
+      <span class="bracket" aria-hidden="true">[&nbsp;</span>{{ item.name }}<span class="bracket" aria-hidden="true">&nbsp;]</span>
+      <span class="count"><span class="visually-hidden">, </span>{{ item.photos.length }}<span class="visually-hidden"> {{ item.photos.length === 1 ? 'photo' : 'photos' }}</span></span>
+    </button>
+  }
+</div>
+
+<div class="table">
+  <div class="viewer">
+    @if (photo(); as shown) {
+      @if (version(); as file) {
+        <!-- Lazy: a collapsed tile still creates this. The whole photo, whatever its shape. -->
+        <button type="button" class="stage" (click)="openFullscreen()">
+          <img class="photo" [src]="url(file.file, '960')" [srcset]="srcset(file.file)" sizes="(max-width: 1000px) 92vw, 56vw"
+               [alt]="file.alt" loading="lazy" decoding="async" />
+          <span class="visually-hidden">, opens it full size</span>
+        </button>
+      }
+    } @else {
+      <div class="stage stage--empty">
+        <img src="/under-construction.gif" alt="Under construction" width="177" height="175" loading="lazy" decoding="async" />
+        <p>Nothing's developed yet.</p>
+      </div>
+    }
+  </div>
+
+  <div class="slate">
+    <div class="words" role="status">
+      <p class="on-table">On the table · {{ collection().name }}@if (photo()) {<span class="visually-hidden">, photo {{ index() + 1 }} of {{ collection().photos.length }}</span>}</p>
+      @if (photo(); as shown) {
+        @if (shown.title) {
+          <h3 class="title">{{ shown.title }}</h3>
+        }
+        @if (shown.subtitle) {
+          <p class="subtitle">{{ shown.subtitle }}</p>
+        }
+        @if (shown.caption) {
+          <p class="caption">{{ shown.caption }}</p>
+        }
+      }
+    </div>
+
+    @if (photo(); as shown) {
+      <!-- In the slate on wide screens, so it never falls under the fold; right under the photo on small ones. -->
+      <div class="under">
+        <div class="steps">
+          <button type="button" class="step" aria-label="Previous photo" (click)="step(-1)">‹</button>
+          <span class="position" aria-hidden="true">{{ position() }}</span>
+          <button type="button" class="step" aria-label="Next photo" (click)="step(1)">›</button>
+        </div>
+        @if (shown.versions.length > 1) {
+          <div class="versions" role="group" aria-label="Versions of this photo">
+            @for (option of shown.versions; track option.file; let i = $index) {
+              <button type="button" class="version" [attr.aria-pressed]="i === versionIndex()" (click)="versionIndex.set(i)">{{ option.label }}</button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (facts().length) {
+      <dl class="facts">
+        @for (fact of facts(); track fact.label) {
+          <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+        }
+      </dl>
+    }
+
+    @if (photo()?.sky) {
+      <!-- Its box is there from first paint; the words arrive with the browser's clock. -->
+      <div class="sky-line">
+        @if (skyLine(); as line) {
+          <span class="where" [class.is-up]="line.up"><span class="dot" aria-hidden="true"></span>{{ line.text }}</span>
+        } @else {
+          <span></span>
+        }
+        <button type="button" class="look-up" (click)="lookUp()">look up ☾</button>
+      </div>
+    }
+
+    @if (collection().photos.length) {
+      <div class="rail-head"><span>{{ collection().name }}</span><span>{{ countLabel() }}</span></div>
+      <ul class="rail" [attr.aria-label]="'Photos in ' + collection().name">
+        @for (item of collection().photos; track item.id; let i = $index) {
+          <li>
+            <button type="button" class="thumb" [attr.aria-pressed]="i === index()" (click)="show(i)">
+              <img [src]="url(item.versions[0].file, 'thumb')" [alt]="item.versions[0].alt" [width]="thumb.width" [height]="thumb.height" loading="lazy" decoding="async" />
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>
+
+@if (fullscreen()) {
+  @if (version(); as file) {
+    <div class="fullscreen" role="dialog" aria-modal="true" aria-label="Photo, full size" tabindex="-1"
+         (click)="onOverlayClick($event)" (keydown.escape)="onEscape($event)" cdkTrapFocus [cdkTrapFocusAutoCapture]="true">
+      <button type="button" class="close" aria-label="Close the full size photo" (click)="closeFullscreen()">Esc</button>
+      <img class="full" [src]="url(file.file, '1600')" [alt]="file.alt" decoding="async" />
+    </div>
+  }
+}

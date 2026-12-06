@@ -1,0 +1,407 @@
+@use '../../../styles' as *;
+@use '../../../shared/shared-styles.scss' as shared;
+
+:host {
+  display: block;
+}
+
+// ── Collections ────────────────────────────────────────────────────────────
+
+.collections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+
+  // Tablets and phones: one row, scrolling sideways, so the photo stays near the top.
+  @media (max-width: $breakpoint-mobile) {
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+    overflow: auto hidden;
+  }
+}
+
+.collection {
+  flex: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid rgba($main-color, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: $main-color;
+  font: inherit;
+  font-size: $font-size-small;
+  cursor: pointer;
+
+  // The gold brackets mark the one you're on; their space is always there, so nothing shifts.
+  .bracket {
+    visibility: hidden;
+    color: $accent-color;
+  }
+
+  .count {
+    margin-left: 0.35rem;
+    font-size: $font-size-meta;
+    font-weight: normal;
+    color: rgba($main-color, 0.72);
+  }
+
+  &:hover {
+    border-color: rgba($accent-color, 0.7);
+  }
+
+  &[aria-pressed='true'] {
+    border-color: $accent-color;
+    background: rgba($accent-color, 0.14);
+    color: $accent-color;
+    font-weight: bold;
+
+    .bracket {
+      visibility: visible;
+    }
+  }
+}
+
+// ── The table: the photo, its slate and the rail ───────────────────────────
+
+.table {
+  @include shared.panel-grid(minmax(0, 2.2fr) minmax(15rem, 1fr));
+  align-items: start;
+}
+
+.viewer {
+  min-width: 0;
+}
+
+// Any shape of photo sits whole on the same 3:2 table.
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 1px solid rgba($main-color, 0.14);
+  border-radius: 6px;
+  background: #050505;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  color: inherit;
+  font: inherit;
+  overflow: hidden;
+  cursor: zoom-in;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $accent-color;
+  }
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.stage--empty {
+  flex-direction: column;
+  gap: 0.875rem;
+  cursor: default;
+  text-align: center;
+
+  &:hover {
+    border-color: rgba($main-color, 0.14);
+  }
+
+  img {
+    width: auto;
+    height: min(35%, 6rem);
+  }
+
+  p {
+    margin: 0;
+    font-weight: bold;
+  }
+}
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+
+  // The slate comes after the photo on small screens; this goes first in it.
+  @media (max-width: $breakpoint-mobile) {
+    order: -1;
+  }
+}
+
+.steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba($main-color, 0.3);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: $accent-color;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: bold;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $accent-color;
+  }
+}
+
+.position {
+  min-width: 4.25rem;
+  text-align: center;
+  font-size: $font-size-small;
+  font-variant-numeric: tabular-nums;
+}
+
+.versions {
+  @include shared.toggle-group;
+  margin-bottom: 0;
+}
+
+.version {
+  @include shared.toggle-button;
+  min-width: 4.25rem;
+  padding: 0 0.9rem;
+}
+
+.slate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1.35;
+
+  p,
+  h3 {
+    margin: 0;
+  }
+}
+
+.on-table {
+  @include shared.label;
+}
+
+.title {
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: $font-size-body;
+}
+
+.caption {
+  margin-top: 0.4rem;
+  font-size: $font-size-small;
+  color: rgba($main-color, 0.85);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: $font-size-small;
+
+  div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+
+  dt {
+    color: rgba($main-color, 0.72);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.sky-line {
+  @include shared.surface;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.3rem 0 0.75rem;
+  border-radius: 10px;
+  font-size: $font-size-meta;
+}
+
+.where {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    box-sizing: border-box;
+    border: 1px solid rgba($main-color, 0.55);
+    border-radius: 50%;
+  }
+
+  &.is-up .dot {
+    border-color: $accent-color;
+    background: $accent-color;
+    box-shadow: 0 0 8px $accent-color;
+  }
+}
+
+.look-up {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: $accent-color;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.rail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: -0.4rem;
+  font-size: $font-size-meta;
+  color: rgba($main-color, 0.8);
+}
+
+// Wide screens: three across, scrolling down once there are more than three rows.
+.rail {
+  @include shared.scrollbar-styled;
+  list-style: none;
+  margin: 0;
+  padding: 2px 4px 2px 2px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-height: 17rem;
+  overflow-y: auto;
+
+  // Tablets and phones: one row, scrolling sideways.
+  @media (max-width: $breakpoint-mobile) {
+    display: flex;
+    max-height: none;
+    padding: 2px 2px 6px;
+    overflow: auto hidden;
+
+    li {
+      flex: none;
+      width: 6.5rem;
+    }
+  }
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: #050505;
+  opacity: 0.78;
+  overflow: hidden;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: $accent-color;
+    opacity: 1;
+  }
+}
+
+// ── Full size ──────────────────────────────────────────────────────────────
+
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 4.5rem 1rem 1rem;
+  background: rgba(0, 8, 8, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid $danger-color;
+  border-radius: 4px;
+  background: transparent;
+  color: $danger-color;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+
+  &:hover {
+    background: $danger-color;
+    color: #ffffff;
+  }
+}
+
+.full {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px rgba($main-color, 0.16), 0 24px 60px rgba(0, 0, 0, 0.7);
+  cursor: default;
+}

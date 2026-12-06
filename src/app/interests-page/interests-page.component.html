@@ -146,19 +146,22 @@
         }
       </app-vertical-nav-item>
 
+      <!-- The tile's words are drafts for Morgan to edit. -->
       <app-vertical-nav-item
         title="📸 My Photos"
         description="Photography and memories."
         subtitle="photography and memories"
-        [status]="photosUnderConstruction ? 'developing' : null"
-        openLabel="peek in"
-        [isUnderConstruction]="photosUnderConstruction">
-        @if (photosUnderConstruction) {
-          <app-photos-art art />
+        [status]="photoTotal"
+        [inside]="photoCollections"
+        openLabel="peek in">
+        <app-photos-art art />
+        @if (latestPhoto; as latest) {
+          <span preview class="tile-photo">
+            <span class="label">On the table</span>
+            <span class="title">{{ latest }}</span>
+          </span>
         }
-        @if (photosUnderConstruction) {
-          <p preview class="tile-construction">Nothing's developed yet.</p>
-        }
+        <app-my-photos />
       </app-vertical-nav-item>
 
     </app-vertical-nav-container>

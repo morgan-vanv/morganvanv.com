@@ -3,7 +3,8 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
-import { InterestsPageComponent } from './interests-page.component';
+import { InterestsPageComponent, photoLine } from './interests-page.component';
+import { PHOTO_COLLECTIONS, PHOTO_TOTAL } from '../../shared/constants/photos.const';
 import { isUnderConstruction } from '../../shared/constants/under-construction.const';
 
 const HOUR = 3_600_000;
@@ -129,5 +130,38 @@ describe('InterestsPageComponent', () => {
     await fixture.whenStable();
     expect(!!tile().querySelector('.construction-notice')).toBe(underConstruction);
     expect(!!tile().querySelector('app-favorite-media')).toBe(!underConstruction);
+  });
+
+  it('shows My Photos on its tile: the count, what is inside and the photo on the table', async () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const tile = () => [...el.querySelectorAll('app-vertical-nav-item')].find(t => t.textContent?.includes('My Photos'))!;
+    expect(isUnderConstruction('my-photos')).toBe(false);
+    expect(tile().querySelector('.status')?.textContent?.trim()).toBe(`${PHOTO_TOTAL} photos`);
+    expect(tile().querySelectorAll('app-photos-art .print img').length).toBe(3);
+    expect(tile().querySelector('.tile-photo .title')?.textContent).toBe('B 33 · Horsehead and Flame');
+    for (const collection of PHOTO_COLLECTIONS) expect(tile().textContent).toContain(collection.name.toLowerCase());
+
+    // Its content only renders once the tile is open.
+    expect(tile().querySelector('app-my-photos')).toBeNull();
+    tile().querySelector<HTMLElement>('.item-card-wrapper')!.click();
+    await fixture.whenStable();
+    expect(tile().querySelector('app-my-photos .stage')).not.toBeNull();
+    expect(tile().querySelector('.construction-notice')).toBeNull();
+  });
+});
+
+describe('photoLine', () => {
+  const version = [{ label: '', file: 'a', alt: 'A photo of something' }] as [{ label: string; file: string; alt: string }];
+
+  it('names the first photo of the first collection that has one', () => {
+    expect(photoLine([
+      { id: 'none', name: 'None', photos: [] },
+      { id: 'sky', name: 'The Sky', photos: [{ id: 'a', title: 'M45', subtitle: 'The Pleiades · in Taurus', versions: version }] },
+    ])).toBe('M45 · The Pleiades');
+  });
+
+  it('falls back to the collection, and to nothing when there are no photos at all', () => {
+    expect(photoLine([{ id: 'trip', name: 'A Trip', photos: [{ id: 'a', versions: version }] }])).toBe('A Trip');
+    expect(photoLine([{ id: 'none', name: 'None', photos: [] }])).toBeNull();
   });
 });
