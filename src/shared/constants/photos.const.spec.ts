@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { PHOTO_COLLECTIONS, PHOTO_THUMB_SIZE, PHOTO_TOTAL, PhotoSize, photoCount, photoUrl } from './photos.const';
+import { PHOTO_COLLECTIONS, PHOTO_THUMB_SIZE, PHOTO_TOTAL, PhotoSize, photoCount, photoSrcset, photoUrl } from './photos.const';
 
 const KB = 1024;
 /** The most each size may weigh. scripts/build-photos.py aims a little under these. */
@@ -81,6 +81,8 @@ describe('PHOTO_COLLECTIONS', () => {
       expect(Math.max(...medium), version.file).toBe(960);
       expect(Math.max(...large), version.file).toBeLessThanOrEqual(1600);
       expect(Math.max(...large), version.file).toBeGreaterThanOrEqual(960);
+      // srcset tells the browser each file's real width; a tall photo's isn't its long edge.
+      expect(version.widths ?? [960, 1600], `${version.file}: set widths to [${medium[0]}, ${large[0]}]`).toEqual([medium[0], large[0]]);
       // The two whole sizes are the same picture: same shape, to within a pixel of rounding.
       expect(Math.abs(medium[0] / medium[1] - large[0] / large[1]), version.file).toBeLessThan(0.01);
     }
@@ -100,6 +102,14 @@ describe('PHOTO_COLLECTIONS', () => {
         expect(names.filter(name => ['EXIF', 'XMP ', 'ICCP'].includes(name)), file).toEqual([]);
       }
     }
+  });
+});
+
+describe('photoSrcset', () => {
+  it('names each whole size with its real width', () => {
+    expect(photoSrcset('trip', { label: '', file: 'a', alt: 'A lake' })).toBe('/photos/trip/a-960.webp 960w, /photos/trip/a-1600.webp 1600w');
+    expect(photoSrcset('trip', { label: '', file: 'b', alt: 'A creek', widths: [640, 1067] }))
+      .toBe('/photos/trip/b-960.webp 640w, /photos/trip/b-1600.webp 1067w');
   });
 });
 

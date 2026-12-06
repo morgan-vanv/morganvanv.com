@@ -96,6 +96,9 @@ def main() -> None:
         sizes += [save(fit(image, edge), out / f'{name}-{edge}.webp', edge) for edge in LONG_EDGES]
         total += sum(sizes)
         print(f'wrote {collection}/{name}: {image.width}x{image.height} -> ' + ', '.join(f'{size // 1024} KB' for size in sizes))
+        if image.height > image.width:
+            widths = [fit(image, edge).width for edge in LONG_EDGES]
+            print(f'      {name} is tall: give it `widths: {widths}` in photos.const.ts')
     print(f'{total // 1024} KB in all')
 
 

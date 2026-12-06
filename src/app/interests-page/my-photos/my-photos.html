@@ -14,7 +14,7 @@
       @if (version(); as file) {
         <!-- Lazy: a collapsed tile still creates this. The whole photo, whatever its shape. -->
         <button type="button" class="stage" (click)="openFullscreen()">
-          <img class="photo" [src]="url(file.file, '960')" [srcset]="srcset(file.file)" sizes="(max-width: 1000px) 92vw, 56vw"
+          <img class="photo" [src]="url(file.file, '960')" [srcset]="srcset(file)" sizes="(max-width: 1000px) 92vw, 56vw"
                [alt]="file.alt" loading="lazy" decoding="async" />
           <span class="visually-hidden">, opens it full size</span>
         </button>

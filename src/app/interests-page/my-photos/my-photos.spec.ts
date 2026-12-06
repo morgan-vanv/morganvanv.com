@@ -21,7 +21,7 @@ const COLLECTIONS: PhotoCollection[] = [
     photos: [
       { id: 'a', versions: [{ label: '', file: 'a', alt: 'A lake' }], facts: [{ label: 'Camera', value: 'iPhone 11' }] },
       { id: 'b', caption: 'a caption of mine', versions: [{ label: '', file: 'b', alt: 'A creek' }] },
-      { id: 'c', versions: [{ label: '', file: 'c', alt: 'A peak' }] },
+      { id: 'c', versions: [{ label: '', file: 'c', alt: 'A peak', widths: [640, 1067] }] },
     ],
   },
   { id: 'empty', name: 'Assorted', photos: [] },
@@ -108,6 +108,8 @@ describe('MyPhotosComponent', () => {
     expect(pressed()).toEqual(['true', 'false', 'false']);
     await press(buttons('.step')[0]);
     expect(el.querySelector('.position')?.textContent).toBe('3 / 3');
+    // A tall photo's files are narrower than their long edge, and srcset says so.
+    expect(photo()?.getAttribute('srcset')).toBe('/photos/trip/c-960.webp 640w, /photos/trip/c-1600.webp 1067w');
     expect(pressed()).toEqual(['false', 'false', 'true']);
     await press(buttons('.step')[1]);
     expect(el.querySelector('.position')?.textContent).toBe('1 / 3');

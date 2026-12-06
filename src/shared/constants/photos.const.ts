@@ -17,6 +17,11 @@ export interface PhotoVersion {
   /** The file's name in the collection's folder, without the size suffix. */
   file: string;
   alt: string;
+  /**
+   * How wide the `-960` and `-1600` files are, in pixels, for `srcset`. Leave it out for a landscape
+   * photo, whose long edge is its width (960 and 1600); a tall one needs it (the script prints it).
+   */
+  widths?: readonly [number, number];
 }
 
 export interface PhotoFact {
@@ -52,6 +57,12 @@ export function photoUrl(collection: string, file: string, size: PhotoSize): str
   return `/photos/${collection}/${file}-${size}.webp`;
 }
 
+/** The two whole sizes, each with its real width, for the browser to choose between. */
+export function photoSrcset(collection: string, version: PhotoVersion): string {
+  const [medium, large] = version.widths ?? [960, 1600];
+  return `${photoUrl(collection, version.file, '960')} ${medium}w, ${photoUrl(collection, version.file, '1600')} ${large}w`;
+}
+
 /** "1 photo", "28 photos". */
 export function photoCount(count: number): string {
   return `${count} ${count === 1 ? 'photo' : 'photos'}`;
@@ -62,7 +73,8 @@ const shot = (date: string, scope: string): PhotoFact[] => [
   { label: 'Scope', value: `${scope} · StellarDock` },
 ];
 
-const one = (file: string, alt: string): [PhotoVersion] => [{ label: '', file, alt }];
+const one = (file: string, alt: string, widths?: readonly [number, number]): [PhotoVersion] =>
+  [widths ? { label: '', file, alt, widths } : { label: '', file, alt }];
 
 const palettes = (file: string, alt: string): [PhotoVersion, PhotoVersion] => [
   { label: 'RGB', file: `${file}-rgb`, alt: `${alt}, RGB palette` },
@@ -72,9 +84,9 @@ const palettes = (file: string, alt: string): [PhotoVersion, PhotoVersion] => [
 const IPHONE: PhotoFact[] = [{ label: 'Camera', value: 'iPhone 11' }];
 const SONY: PhotoFact[] = [{ label: 'Camera', value: 'Sony α6300' }];
 
-const glacier = (n: number, camera: PhotoFact[], alt: string): Photo => {
+const glacier = (n: number, camera: PhotoFact[], alt: string, widths?: readonly [number, number]): Photo => {
   const file = `glacier-${String(n).padStart(2, '0')}`;
-  return { id: file, versions: one(file, `${alt}, Glacier National Park`), facts: camera };
+  return { id: file, versions: one(file, `${alt}, Glacier National Park`, widths), facts: camera };
 };
 
 export const PHOTO_COLLECTIONS: readonly PhotoCollection[] = [
@@ -98,8 +110,8 @@ export const PHOTO_COLLECTIONS: readonly PhotoCollection[] = [
     photos: [
       glacier(1, IPHONE, 'A lake reflecting clouds and mountains'),
       glacier(2, IPHONE, 'A green valley below a flat-topped peak'),
-      glacier(3, IPHONE, 'A narrow mossy gorge with a turquoise creek'),
-      glacier(4, IPHONE, 'A creek rushing over boulders in the forest'),
+      glacier(3, IPHONE, 'A narrow mossy gorge with a turquoise creek', [720, 1200]),
+      glacier(4, IPHONE, 'A creek rushing over boulders in the forest', [720, 1200]),
       glacier(5, IPHONE, 'A clear lake below cliffs streaked with waterfalls'),
       glacier(6, SONY, 'A man in sunglasses gesturing in a meadow'),
       glacier(7, SONY, 'A meadow, a forest and a peak under clouds'),
@@ -122,7 +134,7 @@ export const PHOTO_COLLECTIONS: readonly PhotoCollection[] = [
       glacier(24, SONY, 'A dark blue lake below mountains, from a rock ledge'),
       glacier(25, SONY, 'A lake with a small island, framed by pines'),
       glacier(26, SONY, 'A mossy gorge with a waterfall'),
-      glacier(27, SONY, 'A creek through tall pines'),
+      glacier(27, SONY, 'A creek through tall pines', [640, 1067]),
       glacier(28, SONY, 'A lake below a cirque with waterfalls'),
     ],
   },

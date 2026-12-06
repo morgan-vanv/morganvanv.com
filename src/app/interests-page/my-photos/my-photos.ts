@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Injector, afterNextRender, computed, inject, input, signal } from '@angular/core';
 import { A11yModule } from '@angular/cdk/a11y';
-import { PHOTO_COLLECTIONS, PHOTO_THUMB_SIZE, Photo, PhotoCollection, PhotoFact, photoCount, photoUrl } from '../../../shared/constants/photos.const';
+import { PHOTO_COLLECTIONS, PHOTO_THUMB_SIZE, Photo, PhotoCollection, PhotoFact, PhotoVersion, photoCount, photoSrcset, photoUrl } from '../../../shared/constants/photos.const';
 import { SkyService } from '../../../shared/sky/sky.service';
 import { parseSkyAt } from '../../../shared/sky/sky.component';
 import { altitudeAt, skyLine } from './photo-sky';
@@ -28,6 +28,7 @@ export class MyPhotosComponent {
   readonly thumb = PHOTO_THUMB_SIZE;
 
   private readonly sky = inject(SkyService);
+  private readonly injector = inject(Injector);
 
   private readonly picked = signal<string | null>(null);
   readonly index = signal(0);
@@ -78,8 +79,8 @@ export class MyPhotosComponent {
     return photoUrl(this.collection().id, file, size);
   }
 
-  srcset(file: string): string {
-    return `${this.url(file, '960')} 960w, ${this.url(file, '1600')} 1600w`;
+  srcset(version: PhotoVersion): string {
+    return photoSrcset(this.collection().id, version);
   }
 
   showCollection(id: string): void {
@@ -98,8 +99,12 @@ export class MyPhotosComponent {
     if (count) this.show((this.index() + by + count) % count);
   }
 
+  /** Hides the page, as the porch's "look up" does; focus goes to the ☾ (this button is about to be inert). */
   lookUp(): void {
     this.sky.enterLookUp();
+    afterNextRender(() => {
+      (document.querySelector<HTMLElement>('.sky-button') ?? document.querySelector<HTMLElement>('app-sky-look-up .back'))?.focus();
+    }, { injector: this.injector });
   }
 
   openFullscreen(): void {

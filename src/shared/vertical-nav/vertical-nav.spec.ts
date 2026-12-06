@@ -128,4 +128,20 @@ describe('Vertical nav', () => {
     keydown('ArrowDown');
     expect(container.highlightedIndex()).toBe(1);
   });
+
+  it('opens a tile with Space on the tile itself, and leaves Space alone on anything inside an open section', async () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const wrapper = el.querySelector<HTMLElement>('.item-card-wrapper')!;
+    const onTile = new KeyboardEvent('keydown', { key: ' ', code: 'Space', cancelable: true, bubbles: true });
+    wrapper.dispatchEvent(onTile);
+    await fixture.whenStable();
+    expect(container.isExpanded()).toBe(true);
+    expect(onTile.defaultPrevented).toBe(true);
+
+    // A button or link in the open section gets its own Space: the browser presses it.
+    const inside = el.querySelector<HTMLElement>('.item-header a')!;
+    const onLink = new KeyboardEvent('keydown', { key: ' ', code: 'Space', cancelable: true, bubbles: true });
+    inside.dispatchEvent(onLink);
+    expect(onLink.defaultPrevented).toBe(false);
+  });
 });
