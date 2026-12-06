@@ -6,7 +6,7 @@
  */
 export type UnderConstructionId = 'blog' | 'favorite-media' | 'my-photos';
 
-export const UNDER_CONSTRUCTION: readonly UnderConstructionId[] = ['blog', 'my-photos'];
+export const UNDER_CONSTRUCTION: readonly UnderConstructionId[] = ['blog'];
 
 export function isUnderConstruction(id: UnderConstructionId): boolean {
   return UNDER_CONSTRUCTION.includes(id);

@@ -19,6 +19,8 @@ import { MusicSleeveComponent } from './tile-art/music-sleeve';
 import { OsrsArtComponent } from './tile-art/osrs-art';
 import { MediaFanComponent } from './tile-art/media-fan';
 import { PhotosArtComponent } from './tile-art/photos-art';
+import { MyPhotosComponent } from './my-photos/my-photos';
+import { PHOTO_COLLECTIONS, PHOTO_TOTAL, photoCount } from '../../shared/constants/photos.const';
 import { WiseOldManService } from '../../shared/services/wise-old-man.service';
 import { FAVORITE_MEDIA } from '../../shared/constants/favorite-media.const';
 
@@ -27,10 +29,17 @@ const STATS_DISPLAY_LIMIT = 8;
 
 export type MusicList = 'songs' | 'albums' | 'artists';
 
+export function photoLine(collections = PHOTO_COLLECTIONS): string | null {
+  const collection = collections.find(candidate => candidate.photos.length);
+  if (!collection) return null;
+  const photo = collection.photos[0];
+  return [photo.title, photo.subtitle?.split(' · ')[0]].filter(Boolean).join(' · ') || collection.name;
+}
+
 @Component({
   selector: 'app-interests-page',
   imports: [BasePageComponent, AsyncPipe, OsrsStatsComponent, VerticalNavContainerComponent, VerticalNavItemComponent, LastListenedComponent, PageHeaderComponent, OsrsPreviewComponent,
-    FavoriteMediaComponent, MediaPreviewComponent, MusicSleeveComponent, OsrsArtComponent, MediaFanComponent, PhotosArtComponent],
+    FavoriteMediaComponent, MediaPreviewComponent, MusicSleeveComponent, OsrsArtComponent, MediaFanComponent, PhotosArtComponent, MyPhotosComponent],
   templateUrl: './interests-page.component.html',
   styleUrl: './interests-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,7 +50,6 @@ export class InterestsPageComponent {
   readonly discogsCollectionUrl = `https://www.discogs.com/user/${SITE_CONFIG.handles.discogs}/collection`;
   readonly poweredByLinks = POWERED_BY_LINKS;
   readonly mediaUnderConstruction = isUnderConstruction('favorite-media');
-  readonly photosUnderConstruction = isUnderConstruction('my-photos');
 
   /** Tablets and phones show one top list at a time. */
   readonly listTabs: readonly { id: MusicList; label: string }[] = [
@@ -80,6 +88,12 @@ export class InterestsPageComponent {
     return level ? `combat ${level}` : null;
   });
   readonly mediaPicks = `${FAVORITE_MEDIA.length} picks`;
+  readonly photoTotal = photoCount(PHOTO_TOTAL);
+  /** What's inside the My Photos tile: each collection and how many it holds. */
+  readonly photoCollections = PHOTO_COLLECTIONS.map(collection =>
+    `${collection.name.toLowerCase()} · ${collection.photos.length || 'soon'}`);
+  /** The tile's live line: the first photo of the first collection, by its title or the collection's name. */
+  readonly latestPhoto = photoLine();
 
   /** "210 hrs", "1 hr", "45 min" — whole units only, so it fits in a list row. */
   formatPlaytime(ms: number): string {

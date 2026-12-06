@@ -72,6 +72,16 @@ export class VerticalNavItemComponent {
     this.container.expandItem(this);
   }
 
+  /**
+   * Enter or Space on the tile itself opens it. A key pressed on something inside an open section (a
+   * toggle button, a link) is that thing's own: taking Space here used to stop it pressing buttons.
+   */
+  onKey(event: Event) {
+    if (event.target !== event.currentTarget) return;
+    this.onClick();
+    event.preventDefault();
+  }
+
   onMouseEnter() {
     if (!this.isHighlighted()) {
       this.container.setHighlight(this);
