@@ -85,8 +85,8 @@ Plus the three Workers above. No cookies, no analytics.
 ## Workflow
 
 - Work on a branch, open a PR, Morgan merges (squash). The hard rules are in `CLAUDE.md`.
-- `npm run check` before calling work done, and `npm run layout` after a layout change. It needs Node 24; Claude's sandbox
-  has come up with Node 22, where `npm ci` can fail, so check `node -v` first.
+- `npm run check` before calling work done, and `npm run layout` after a layout change. CI and the
+  deploy use Node 24; Claude's sandbox may start on 22 (`node -v`), which installs with a warning but isn't what ships.
 - Visual changes are mocked up as a few options for Morgan to pick from, then come with screenshots. Past mockups are on the
   "morganvanv.com face-lift" canvas (Morgan's claude.ai artifacts): history, not a spec. What shipped is the code.
 - What's open changes too fast to list here: look at the open PRs and branches in both repos.
