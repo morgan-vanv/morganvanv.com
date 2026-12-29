@@ -17,6 +17,8 @@ Pushing to `master` deploys. Work on a branch and open a PR.
 ## Docs
 
 - `.github/copilot-instructions.md` — conventions and architecture (also imported by `CLAUDE.md`)
+- `docs/site-state.md` — what's on the site today, and where things live
+- `docs/vibe-and-voice.md` — what it should feel and sound like
 - `docs/decisions.md` — dated one-line decisions
 - `docs/roadmap.md` — what's being built next, with the decisions already made
 - `docs/ideas-later.md` — the ideas backlog
