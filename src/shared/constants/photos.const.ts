@@ -95,6 +95,8 @@ export const PHOTO_COLLECTIONS: readonly PhotoCollection[] = [
     name: 'The Sky',
     // Newest first.
     photos: [
+      { id: 'christmas-tree', title: 'NGC 2264', subtitle: 'Christmas Tree and Cone · in Monoceros', versions: palettes('christmas-tree', 'NGC 2264, the Christmas Tree Cluster and Cone Nebula in Monoceros'), facts: shot('2026-12-26', 'T20'), sky: { ra: 100.24, dec: 9.9 } },
+      { id: 'carina', title: 'NGC 3372', subtitle: 'Carina Nebula · in Carina', versions: palettes('carina', 'NGC 3372, the Carina Nebula in Carina'), facts: shot('2026-12-04', 'T74'), sky: { ra: 161.29, dec: -59.87 } },
       { id: 'horsehead', title: 'B 33', subtitle: 'Horsehead and Flame · in Orion', versions: palettes('horsehead', 'B 33, the Horsehead and Flame nebulae in Orion'), facts: shot('2026-11-27', 'T74'), sky: { ra: 85.25, dec: -2.46 } },
       { id: 'rosette', title: 'Sh2-275', subtitle: 'Rosette Nebula · in Monoceros', versions: palettes('rosette', 'Sh2-275, the Rosette Nebula in Monoceros'), facts: shot('2026-11-27', 'T74'), sky: { ra: 97.98, dec: 4.95 } },
       { id: 'heart', title: 'IC 1805', subtitle: 'Heart Nebula · in Cassiopeia', versions: palettes('heart', 'IC 1805, the Heart Nebula in Cassiopeia'), facts: shot('2026-11-24', 'T20'), sky: { ra: 38.2, dec: 61.45 } },
