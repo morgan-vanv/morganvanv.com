@@ -138,7 +138,7 @@ describe('InterestsPageComponent', () => {
     expect(isUnderConstruction('my-photos')).toBe(false);
     expect(tile().querySelector('.status')?.textContent?.trim()).toBe(`${PHOTO_TOTAL} photos`);
     expect(tile().querySelectorAll('app-photos-art .print img').length).toBe(3);
-    expect(tile().querySelector('.tile-photo .title')?.textContent).toBe('B 33 · Horsehead and Flame');
+    expect(tile().querySelector('.tile-photo .title')?.textContent).toBe('NGC 2264 · Christmas Tree and Cone');
     for (const collection of PHOTO_COLLECTIONS) expect(tile().textContent).toContain(collection.name.toLowerCase());
 
     // Its content only renders once the tile is open.
